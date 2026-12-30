@@ -1,31 +1,42 @@
-#!/usr/bin.env groovy
+#!/usr/bin/env groovy
 
-pipeline {   
+@Library('maven-shared-lib')_
+
+pipeline {
     agent any
+    tools {
+        maven 'maven-3.9'
+    }
+
     stages {
         stage("test") {
             steps {
-                script {
-                    echo "Testing the application..."
+                script{
+                    test()
 
                 }
             }
         }
-        stage("build") {
+        stage("build jar") {
             steps {
-                script {
-                    echo "Building the application..."
+                script{
+                    buildJar()
                 }
             }
         }
-
+        stage("build and push image") {
+            steps {
+                script{
+                    echo "build and push image"  
+                }
+            }
+        }
         stage("deploy") {
             steps {
-                script {
-                    echo "Deploy the application..."
-
+                script{
+                   echo 'deploying the application'  
                 }
             }
-        }               
+        }
     }
-} 
+}
